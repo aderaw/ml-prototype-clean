@@ -1,0 +1,20 @@
+# Ignore Python virtual environments 
+render_env/ 
+venv/ 
+__pycache__/ 
+*.pyc 
+*.pyo 
+*.pyd 
+ECHO is on.
+# Ignore logs 
+*.log 
+ECHO is on.
+# Ignore system files 
+.DS_Store 
+Thumbs.db 
+ECHO is on.
+# Ignore environment variables 
+.env 
+ECHO is on.
+# Ignore datasets (optional) 
+*.csv 

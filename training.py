@@ -43,11 +43,16 @@ X_test_combined = np.hstack([X_test_scaled.values, X_test_mlp])
 
 # Train XGBoost
 xgb = XGBClassifier(
-    n_estimators=2000, max_depth=6, learning_rate=0.1,
-    subsample=1.0, colsample_bytree=1.0, gamma=0,
-    objective='multi:softprob', num_class=5,
-    eval_metric='mlogloss', random_state=42
+    n_estimators=100,        # reduce if large
+    max_depth=4,             # reduce tree depth
+    learning_rate=0.1,
+    subsample=0.8,
+    colsample_bytree=0.8,
+    tree_method="hist",      # VERY IMPORTANT (saves memory)
+    n_jobs=1,                # avoid multi-core memory spike
+    random_state=42
 )
+
 xgb.fit(X_train_combined, y_train)
 
 # Evaluation
@@ -70,7 +75,11 @@ pipeline = {
     'xgb_classifier': xgb,
     'scaled_features': scaled_features,
     'feature_names': X_train.columns.tolist(),
-    'class_names': ['Pass', 'Special_mention', 'Substandard', 'Doubtful', 'Loss'],
-    'X_train_raw': X_train.values  # for LIME
+    'class_names': sorted(y_train.unique().tolist()),
+    'X_train_raw': X_train_scaled.values  # for LIME (scaled)
 }
+
 joblib.dump(pipeline, 'hybrid_model_pipeline.pkl')
+
+print("✅ Render-compatible pipeline saved successfully!")
+
